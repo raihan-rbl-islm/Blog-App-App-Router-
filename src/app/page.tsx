@@ -1,11 +1,21 @@
-import Navbar from "../components/Navbar";
 import Card from "../components/Card";
-import data from "../db.json";
-
+import axios from "axios";
 export const dynamic = "force-dynamic";
 
-export default function Home() {
+type Blog = {
+    id: string;
+    title: string;
+    date: string;
+    content: string;
+};
+
+export async function getData() {
+    return (await axios.get<Blog[]>(`http://localhost:3001/blogs`)).data;
+}
+
+export default async function Home() {
     const renderedAt = new Date().toLocaleTimeString();
+    const data = await getData();
 
     return (
         <div
@@ -15,7 +25,6 @@ export default function Home() {
                 minHeight: "100vh",
             }}
         >
-            <Navbar />
             <div
                 style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}
             >
@@ -33,8 +42,8 @@ export default function Home() {
                 <div style={{ marginTop: "2rem" }}>
                     {data.map((item, index) => (
                         <Card
-                            key={index}
-                            id={index}
+                            key={item.id}
+                            id={item.id}
                             title={item.title}
                             date={item.date}
                             content={item.content}

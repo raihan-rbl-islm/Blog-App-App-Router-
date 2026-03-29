@@ -5,7 +5,7 @@
 import Link from "next/link";
 
 interface CardProps {
-    id: number;
+    id: string;
     title: string;
     date: string;
     content: string;

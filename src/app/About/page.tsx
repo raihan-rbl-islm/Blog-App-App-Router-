@@ -1,8 +1,7 @@
-import Navbar from "../../components/Navbar";
-
 export default function About() {
     const name = "Raihan";
-    const bio = "I Love Frontend Development. I don't use any AI assistants for coding anymore.";
+    const bio =
+        "I Love Frontend Development. I don't use any AI assistants for coding anymore.";
     const facts = [
         "I drink Horlics every day.",
         "That's why I am taller, stronger, and sharper.",
@@ -17,7 +16,6 @@ export default function About() {
                 minHeight: "100vh",
             }}
         >
-            <Navbar />
             <div
                 style={{ padding: "2rem", maxWidth: "800px", margin: "0 auto" }}
             >

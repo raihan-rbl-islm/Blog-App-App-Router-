@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTheme } from "../store/themeStore";
 import "../styles/globals.css";
-import { Html } from "next/document";
+import Navbar from "../components/Navbar";
 
 export default function RootLayout({
     children,
@@ -36,7 +36,10 @@ export default function RootLayout({
 
     return (
         <html>
-            <body>{children}</body>
+            <body>
+                <Navbar />
+                {children}
+            </body>
         </html>
     );
 }
